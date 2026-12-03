@@ -1,0 +1,66 @@
+﻿{
+    "1366x768":  {
+                     "exterior":  {
+                                      "fps":  59.8,
+                                      "frameMs":  16.73,
+                                      "calls":  495,
+                                      "triangles":  1891048,
+                                      "geometries":  766,
+                                      "textures":  92,
+                                      "heapMB":  20.7,
+                                      "viewport":  "1366x768"
+                                  },
+                     "interior-entrada":  {
+                                              "fps":  59.9,
+                                              "frameMs":  16.69,
+                                              "calls":  478,
+                                              "triangles":  1890242,
+                                              "geometries":  766,
+                                              "textures":  92,
+                                              "heapMB":  20.7,
+                                              "viewport":  "1366x768"
+                                          },
+                     "interior-fundo":  {
+                                            "fps":  59.8,
+                                            "frameMs":  16.72,
+                                            "calls":  288,
+                                            "triangles":  1887412,
+                                            "geometries":  766,
+                                            "textures":  92,
+                                            "heapMB":  20.7,
+                                            "viewport":  "1366x768"
+                                        }
+                 },
+    "1920x1080":  {
+                      "exterior":  {
+                                       "fps":  59.8,
+                                       "frameMs":  16.71,
+                                       "calls":  495,
+                                       "triangles":  1891048,
+                                       "geometries":  766,
+                                       "textures":  92,
+                                       "heapMB":  20.7,
+                                       "viewport":  "1920x1080"
+                                   },
+                      "interior-entrada":  {
+                                               "fps":  59.8,
+                                               "frameMs":  16.71,
+                                               "calls":  478,
+                                               "triangles":  1890242,
+                                               "geometries":  766,
+                                               "textures":  92,
+                                               "heapMB":  20.7,
+                                               "viewport":  "1920x1080"
+                                           },
+                      "interior-fundo":  {
+                                             "fps":  59.8,
+                                             "frameMs":  16.72,
+                                             "calls":  288,
+                                             "triangles":  1887412,
+                                             "geometries":  766,
+                                             "textures":  92,
+                                             "heapMB":  20.7,
+                                             "viewport":  "1920x1080"
+                                         }
+                  }
+}

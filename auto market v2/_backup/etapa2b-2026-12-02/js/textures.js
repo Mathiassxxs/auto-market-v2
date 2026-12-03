@@ -1,0 +1,575 @@
+(function () {
+  const AM = (window.AM = window.AM || {});
+  const FONT = '"Segoe UI", Arial, sans-serif';
+
+  function canvas(w, h) {
+    const c = document.createElement('canvas');
+    c.width = w;
+    c.height = h;
+    return c;
+  }
+
+  function texture(c, srgb) {
+    const t = new THREE.CanvasTexture(c);
+    if (srgb !== false) t.encoding = THREE.sRGBEncoding;
+    t.anisotropy = 4;
+    return t;
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+    const words = text.split(' ');
+    let line = '';
+    let ly = y;
+    for (const word of words) {
+      const test = line ? line + ' ' + word : word;
+      if (ctx.measureText(test).width > maxWidth && line) {
+        ctx.fillText(line, x, ly);
+        line = word;
+        ly += lineHeight;
+      } else {
+        line = test;
+      }
+    }
+    if (line) ctx.fillText(line, x, ly);
+    return ly;
+  }
+
+  const tex = (AM.tex = {});
+
+  tex.floor = function () {
+    const c = canvas(512, 512);
+    const g = c.getContext('2d');
+    g.fillStyle = '#c9c5bd';
+    g.fillRect(0, 0, 512, 512);
+    for (let i = 0; i < 16000; i++) {
+      const a = Math.random() * 0.06;
+      g.fillStyle = 'rgba(86,82,74,' + a.toFixed(3) + ')';
+      g.fillRect(Math.random() * 512, Math.random() * 512, 2, 2);
+    }
+    g.strokeStyle = 'rgba(108,104,96,0.45)';
+    g.lineWidth = 3;
+    for (let i = 0; i <= 512; i += 256) {
+      g.beginPath();
+      g.moveTo(i, 0);
+      g.lineTo(i, 512);
+      g.stroke();
+      g.beginPath();
+      g.moveTo(0, i);
+      g.lineTo(512, i);
+      g.stroke();
+    }
+    const t = texture(c);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.repeat.set(7, 7);
+    return t;
+  };
+
+  tex.asphalt = function () {
+    const c = canvas(256, 256);
+    const g = c.getContext('2d');
+    g.fillStyle = '#23272b';
+    g.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 5000; i++) {
+      const a = Math.random() * 0.12;
+      g.fillStyle = 'rgba(255,255,255,' + a.toFixed(3) + ')';
+      g.fillRect(Math.random() * 256, Math.random() * 256, 1.5, 1.5);
+    }
+    const t = texture(c);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.repeat.set(6, 2);
+    return t;
+  };
+
+  tex.ceiling = function () {
+    const c = canvas(256, 256);
+    const g = c.getContext('2d');
+    g.fillStyle = '#262c33';
+    g.fillRect(0, 0, 256, 256);
+    g.strokeStyle = 'rgba(9,12,15,0.75)';
+    g.lineWidth = 4;
+    for (let i = 0; i <= 256; i += 64) {
+      g.beginPath();
+      g.moveTo(i, 0);
+      g.lineTo(i, 256);
+      g.stroke();
+      g.beginPath();
+      g.moveTo(0, i);
+      g.lineTo(256, i);
+      g.stroke();
+    }
+    const t = texture(c);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.repeat.set(9, 9);
+    return t;
+  };
+
+  tex.backdrop = function () {
+    const c = canvas(1024, 512);
+    const g = c.getContext('2d');
+    const grad = g.createLinearGradient(0, 0, 0, 512);
+    grad.addColorStop(0, '#050a10');
+    grad.addColorStop(0.62, '#0a1520');
+    grad.addColorStop(1, '#0d1a22');
+    g.fillStyle = grad;
+    g.fillRect(0, 0, 1024, 512);
+
+    for (let i = 0; i < 70; i++) {
+      const x = Math.random() * 1024;
+      const y = 150 + Math.random() * 330;
+      const r = 2 + Math.random() * 14;
+      const warm = Math.random() > 0.55;
+      const grd = g.createRadialGradient(x, y, 0, x, y, r);
+      grd.addColorStop(0, warm ? 'rgba(255,196,120,0.5)' : 'rgba(120,200,255,0.4)');
+      grd.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = grd;
+      g.beginPath();
+      g.arc(x, y, r, 0, Math.PI * 2);
+      g.fill();
+    }
+
+    const bgrad = g.createLinearGradient(0, 400, 0, 512);
+    bgrad.addColorStop(0, 'rgba(46,230,168,0)');
+    bgrad.addColorStop(1, 'rgba(46,230,168,0.10)');
+    g.fillStyle = bgrad;
+    g.fillRect(0, 400, 1024, 112);
+
+    return texture(c);
+  };
+
+  tex.arrow = function () {
+    const c = canvas(256, 384);
+    const g = c.getContext('2d');
+    g.clearRect(0, 0, 256, 384);
+    g.fillStyle = 'rgba(46,230,168,0.85)';
+    g.beginPath();
+    g.moveTo(128, 18);
+    g.lineTo(216, 140);
+    g.lineTo(168, 140);
+    g.lineTo(168, 250);
+    g.lineTo(88, 250);
+    g.lineTo(88, 140);
+    g.lineTo(40, 140);
+    g.closePath();
+    g.fill();
+    g.globalAlpha = 0.22;
+    g.strokeStyle = '#2ee6a8';
+    g.lineWidth = 10;
+    g.strokeRect(20, 270, 216, 92);
+    g.globalAlpha = 1;
+    g.fillStyle = 'rgba(46,230,168,0.5)';
+    g.fillRect(44, 296, 60, 12);
+    g.fillRect(118, 296, 94, 12);
+    g.fillRect(44, 322, 168, 12);
+    return texture(c);
+  };
+
+  tex.floorText = function (text) {
+    const c = canvas(512, 256);
+    const g = c.getContext('2d');
+    g.clearRect(0, 0, 512, 256);
+    g.fillStyle = 'rgba(46,230,168,0.8)';
+    g.font = '800 128px ' + FONT;
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.fillText(text, 256, 130);
+    return texture(c);
+  };
+
+  tex.logo = function (line1, line2, sub) {
+    const c = canvas(1024, 280);
+    const g = c.getContext('2d');
+    g.clearRect(0, 0, 1024, 280);
+    g.textBaseline = 'middle';
+    g.textAlign = 'center';
+    g.shadowColor = 'rgba(46,230,168,0.55)';
+    g.shadowBlur = 26;
+    g.fillStyle = '#f4fffb';
+    g.font = '800 108px ' + FONT;
+    g.fillText(line1 + ' ', 512 - 148, 112);
+    g.fillStyle = '#2ee6a8';
+    g.fillText(line2, 512 + 208, 112);
+    g.shadowBlur = 0;
+    g.fillStyle = 'rgba(220,240,235,0.62)';
+    g.font = '600 30px ' + FONT;
+    g.letterSpacing = '10px';
+    g.fillText(sub, 512, 208);
+    return texture(c);
+  };
+
+  tex.aisleSign = function (label, sub) {
+    const c = canvas(640, 200);
+    const g = c.getContext('2d');
+    g.fillStyle = 'rgba(10,16,20,0.96)';
+    roundRect(g, 4, 4, 632, 192, 18);
+    g.fill();
+    g.fillStyle = '#2ee6a8';
+    g.fillRect(30, 56, 10, 88);
+    g.fillStyle = '#f4faf8';
+    g.font = '700 64px ' + FONT;
+    g.textBaseline = 'middle';
+    g.fillText(label, 62, sub ? 86 : 100);
+    if (sub) {
+      g.fillStyle = 'rgba(200,220,215,0.55)';
+      g.font = '500 26px ' + FONT;
+      g.fillText(sub, 64, 136);
+    }
+    return texture(c);
+  };
+
+  tex.poster = function (title, sub, c1, c2) {
+    const c = canvas(480, 680);
+    const g = c.getContext('2d');
+    const grad = g.createLinearGradient(0, 0, 480, 680);
+    grad.addColorStop(0, c1);
+    grad.addColorStop(1, c2);
+    g.fillStyle = grad;
+    roundRect(g, 0, 0, 480, 680, 26);
+    g.fill();
+    g.globalAlpha = 0.22;
+    for (let i = 0; i < 5; i++) {
+      g.fillStyle = '#ffffff';
+      g.beginPath();
+      g.arc(80 + i * 92, 570 - i * 34, 46, 0, Math.PI * 2);
+      g.fill();
+    }
+    g.globalAlpha = 1;
+    g.fillStyle = 'rgba(255,255,255,0.78)';
+    g.font = '700 24px ' + FONT;
+    g.fillText('AUTO MARKET', 44, 84);
+    g.fillStyle = '#ffffff';
+    g.font = '800 58px ' + FONT;
+    wrapText(g, title, 44, 220, 390, 64);
+    g.fillStyle = 'rgba(255,255,255,0.78)';
+    g.font = '500 26px ' + FONT;
+    wrapText(g, sub, 44, 470, 380, 36);
+    return texture(c);
+  };
+
+  tex.wallPanel = function (title, sub) {
+    const c = canvas(1400, 380);
+    const g = c.getContext('2d');
+    g.clearRect(0, 0, 1400, 380);
+    g.fillStyle = 'rgba(12,18,22,0.94)';
+    roundRect(g, 8, 8, 1384, 364, 26);
+    g.fill();
+    g.strokeStyle = 'rgba(46,230,168,0.4)';
+    g.lineWidth = 3;
+    roundRect(g, 8, 8, 1384, 364, 26);
+    g.stroke();
+    g.fillStyle = '#2ee6a8';
+    g.fillRect(64, 92, 8, 196);
+    g.fillStyle = '#f4faf8';
+    g.font = '800 96px ' + FONT;
+    g.textBaseline = 'middle';
+    g.fillText(title, 104, 158);
+    g.fillStyle = 'rgba(200,220,215,0.62)';
+    g.font = '600 34px ' + FONT;
+    g.fillText(sub, 106, 250);
+    return texture(c);
+  };
+
+  tex.screenBase = function (ctx, w, h) {
+    const grad = ctx.createLinearGradient(0, 0, 0, h);
+    grad.addColorStop(0, '#0b1418');
+    grad.addColorStop(1, '#061010');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.fillStyle = '#2ee6a8';
+    ctx.fillRect(0, 0, w, 7);
+    ctx.fillStyle = '#f2fbf8';
+    ctx.font = '800 23px ' + FONT;
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText('AUTO MARKET', 34, 54);
+    ctx.fillStyle = 'rgba(210,235,228,0.4)';
+    ctx.font = '500 15px ' + FONT;
+    ctx.fillText('checkout automático', 34, 78);
+    ctx.fillStyle = 'rgba(255,255,255,0.09)';
+    ctx.fillRect(34, 98, w - 68, 1.5);
+  };
+
+  function checkMark(ctx, x, y, size, color) {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = size * 0.14;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(x - size * 0.42, y);
+    ctx.lineTo(x - size * 0.1, y + size * 0.34);
+    ctx.lineTo(x + size * 0.46, y - size * 0.4);
+    ctx.stroke();
+  }
+
+  function qrGlyph(ctx, x, y, size, color) {
+    const cell = size / 7;
+    ctx.fillStyle = color;
+    function finder(fx, fy) {
+      ctx.fillRect(fx, fy, cell * 2, cell * 2);
+      ctx.clearRect(fx + cell * 0.5, fy + cell * 0.5, cell, cell);
+      ctx.fillRect(fx + cell * 0.75, fy + cell * 0.75, cell * 0.5, cell * 0.5);
+    }
+    finder(x, y);
+    finder(x + cell * 5, y);
+    finder(x, y + cell * 5);
+    ctx.fillRect(x + cell * 3, y + cell * 3, cell, cell);
+    ctx.fillRect(x + cell * 4, y + cell * 3, cell, cell);
+    ctx.fillRect(x + cell * 3, y + cell * 4, cell, cell);
+    ctx.fillRect(x + cell * 5, y + cell * 4, cell, cell);
+    ctx.fillRect(x + cell * 4, y + cell * 5, cell, cell);
+    ctx.fillRect(x + cell * 5.5, y + cell * 5.5, cell * 0.7, cell * 0.7);
+  }
+
+  function centered(ctx, text, w, y) {
+    ctx.textAlign = 'center';
+    ctx.fillText(text, w / 2, y);
+    ctx.textAlign = 'left';
+  }
+
+  tex.drawEntry = function (ctx, w, h, state, data, t) {
+    tex.screenBase(ctx, w, h);
+    const pulse = 0.5 + 0.5 * Math.sin((t || 0) * 3);
+
+    if (state === 'ok') {
+      ctx.fillStyle = 'rgba(46,230,168,0.12)';
+      ctx.beginPath();
+      ctx.arc(w / 2, 300, 108, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#2ee6a8';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(w / 2, 300, 108, 0, Math.PI * 2);
+      ctx.stroke();
+      checkMark(ctx, w / 2, 298, 96, '#2ee6a8');
+
+      ctx.fillStyle = '#f2fbf8';
+      ctx.font = '800 40px ' + FONT;
+      centered(ctx, 'Acesso liberado', w, 462);
+      ctx.fillStyle = 'rgba(210,235,228,0.6)';
+      ctx.font = '500 20px ' + FONT;
+      centered(ctx, 'Visitante #042 · porta destravada', w, 500);
+      ctx.fillStyle = 'rgba(46,230,168,0.16)';
+      roundRect(ctx, 92, 566, w - 184, 54, 27);
+      ctx.fill();
+      ctx.fillStyle = '#2ee6a8';
+      ctx.font = '700 19px ' + FONT;
+      centered(ctx, 'BOA COMPRA', w, 601);
+      return;
+    }
+
+    if (state === 'scan') {
+      ctx.strokeStyle = 'rgba(46,230,168,0.25)';
+      ctx.lineWidth = 10;
+      ctx.beginPath();
+      ctx.arc(w / 2, 286, 86, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.strokeStyle = '#2ee6a8';
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(w / 2, 286, 86, (t || 0) * 2.4, (t || 0) * 2.4 + 1.5);
+      ctx.stroke();
+      ctx.lineCap = 'butt';
+
+      ctx.fillStyle = '#f2fbf8';
+      ctx.font = '800 38px ' + FONT;
+      centered(ctx, 'Verificando acesso', w, 446);
+      ctx.fillStyle = 'rgba(210,235,228,0.6)';
+      ctx.font = '500 20px ' + FONT;
+      centered(ctx, 'Sincronizando sua conta…', w, 484);
+      return;
+    }
+
+    qrGlyph(ctx, w / 2 - 84, 190, 168, 'rgba(46,230,168,0.92)');
+    ctx.fillStyle = '#f2fbf8';
+    ctx.font = '800 38px ' + FONT;
+    centered(ctx, 'Aproxime seu app', w, 440);
+    ctx.fillStyle = 'rgba(210,235,228,0.6)';
+    ctx.font = '500 20px ' + FONT;
+    wrapText(ctx, 'Identificação por QR code, NFC ou biometria', 66, 486, w - 132, 30);
+    ctx.textAlign = 'center';
+
+    ctx.fillStyle = 'rgba(46,230,168,' + (0.12 + 0.1 * pulse) + ')';
+    roundRect(ctx, 92, 566, w - 184, 54, 27);
+    ctx.fill();
+    ctx.fillStyle = '#2ee6a8';
+    ctx.font = '700 19px ' + FONT;
+    ctx.fillText('LEITOR ATIVO', w / 2, 601);
+    ctx.textAlign = 'left';
+  };
+
+  tex.drawExit = function (ctx, w, h, state, data, t) {
+    tex.screenBase(ctx, w, h);
+    data = data || { items: [], total: 0 };
+    const pulse = 0.5 + 0.5 * Math.sin((t || 0) * 3);
+    const units = data.items.reduce(function (sum, it) { return sum + (it.qty || 1); }, 0);
+
+    function itemsList(y) {
+      ctx.font = '500 19px ' + FONT;
+      const list = data.items.slice(0, 4);
+      list.forEach(function (it, i) {
+        const qty = it.qty || 1;
+        const ly = y + i * 44;
+        ctx.fillStyle = 'rgba(220,240,235,0.85)';
+        ctx.fillText(truncate((qty > 1 ? qty + '× ' : '') + it.name, 28), 40, ly);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = 'rgba(180,205,200,0.6)';
+        ctx.fillText(money(it.price * qty), w - 40, ly);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = 'rgba(255,255,255,0.06)';
+        ctx.fillRect(40, ly + 14, w - 80, 1);
+      });
+      if (data.items.length > 4) {
+        ctx.fillStyle = 'rgba(180,205,200,0.5)';
+        ctx.font = '500 17px ' + FONT;
+        ctx.fillText('+ ' + (data.items.length - 4) + ' produtos', 40, y + 4 * 44 + 4);
+      }
+    }
+
+    if (state === 'ok') {
+      ctx.fillStyle = 'rgba(46,230,168,0.12)';
+      ctx.beginPath();
+      ctx.arc(w / 2, 250, 86, 0, Math.PI * 2);
+      ctx.fill();
+      checkMark(ctx, w / 2, 248, 78, '#2ee6a8');
+      ctx.fillStyle = '#f2fbf8';
+      ctx.font = '800 36px ' + FONT;
+      centered(ctx, 'Pagamento aprovado', w, 392);
+      ctx.fillStyle = '#2ee6a8';
+      ctx.font = '800 52px ' + FONT;
+      centered(ctx, money(data.total), w, 462);
+      ctx.fillStyle = 'rgba(210,235,228,0.6)';
+      ctx.font = '500 19px ' + FONT;
+      centered(ctx, 'Cobrado no app · catraca liberada', w, 506);
+      ctx.fillStyle = 'rgba(255,255,255,0.06)';
+      ctx.fillRect(40, 556, w - 80, 1);
+      itemsList(600);
+      return;
+    }
+
+    if (state === 'paying') {
+      ctx.fillStyle = '#f2fbf8';
+      ctx.font = '800 34px ' + FONT;
+      centered(ctx, 'Processando pagamento', w, 176);
+      ctx.fillStyle = '#2ee6a8';
+      ctx.font = '800 64px ' + FONT;
+      centered(ctx, money(data.total), w, 262);
+      ctx.fillStyle = 'rgba(210,235,228,0.55)';
+      ctx.font = '500 19px ' + FONT;
+      centered(ctx, 'Cobrança automática no app', w, 304);
+      ctx.fillStyle = 'rgba(255,255,255,0.06)';
+      ctx.fillRect(40, 344, w - 80, 1);
+      itemsList(384);
+      ctx.fillStyle = 'rgba(46,230,168,' + (0.4 + 0.4 * pulse) + ')';
+      roundRect(ctx, 92, 690, w - 184, 54, 27);
+      ctx.fill();
+      ctx.fillStyle = '#04130d';
+      ctx.font = '700 18px ' + FONT;
+      centered(ctx, 'CONECTADO AO APP', w, 725);
+      return;
+    }
+
+    if (state === 'reading') {
+      ctx.strokeStyle = 'rgba(46,230,168,0.25)';
+      ctx.lineWidth = 10;
+      ctx.beginPath();
+      ctx.arc(w / 2, 190, 62, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.strokeStyle = '#2ee6a8';
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(w / 2, 190, 62, (t || 0) * 2.4, (t || 0) * 2.4 + 1.5);
+      ctx.stroke();
+      ctx.lineCap = 'butt';
+
+      ctx.fillStyle = '#f2fbf8';
+      ctx.font = '800 34px ' + FONT;
+      centered(ctx, 'Lendo sua sacola', w, 306);
+      ctx.fillStyle = 'rgba(210,235,228,0.55)';
+      ctx.font = '500 18px ' + FONT;
+      centered(ctx, 'Câmeras e sensores de peso', w, 342);
+      ctx.fillStyle = 'rgba(255,255,255,0.06)';
+      ctx.fillRect(40, 382, w - 80, 1);
+      itemsList(424);
+      return;
+    }
+
+    ctx.fillStyle = '#f2fbf8';
+    ctx.font = '800 34px ' + FONT;
+    centered(ctx, 'Portal de saída', w, 168);
+    ctx.fillStyle = 'rgba(210,235,228,0.58)';
+    ctx.font = '500 19px ' + FONT;
+    centered(ctx, 'Sua sacola é lida automaticamente', w, 204);
+
+    ctx.fillStyle = 'rgba(255,255,255,0.06)';
+    ctx.fillRect(40, 240, w - 80, 1);
+
+    ctx.fillStyle = 'rgba(46,230,168,0.15)';
+    roundRect(ctx, 40, 268, w - 80, 88, 16);
+    ctx.fill();
+    ctx.fillStyle = '#f2fbf8';
+    ctx.font = '800 34px ' + FONT;
+    ctx.fillText(String(units), 70, 330);
+    ctx.fillStyle = 'rgba(210,235,228,0.6)';
+    ctx.font = '500 19px ' + FONT;
+    ctx.fillText(units === 1 ? 'item na sacola' : 'itens na sacola', 108, 328);
+
+    itemsList(400);
+
+    if (data.items.length) {
+      ctx.fillStyle = 'rgba(255,255,255,0.06)';
+      ctx.fillRect(40, 596, w - 80, 1);
+      ctx.fillStyle = 'rgba(210,235,228,0.6)';
+      ctx.font = '500 19px ' + FONT;
+      ctx.fillText('Total parcial', 40, 640);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#2ee6a8';
+      ctx.font = '800 40px ' + FONT;
+      ctx.fillText(money(data.total), w - 40, 648);
+      ctx.textAlign = 'left';
+    }
+
+    ctx.fillStyle = 'rgba(46,230,168,' + (0.12 + 0.1 * pulse) + ')';
+    roundRect(ctx, 92, 706, w - 184, 52, 26);
+    ctx.fill();
+    ctx.fillStyle = '#2ee6a8';
+    ctx.font = '700 18px ' + FONT;
+    centered(ctx, 'PRESSIONE E PARA CONFIRMAR', w, 739);
+  };
+
+  function truncate(text, max) {
+    return text.length > max ? text.slice(0, max - 1) + '…' : text;
+  }
+
+  function money(value) {
+    return 'R$ ' + Number(value).toFixed(2).replace('.', ',');
+  }
+
+  tex.screen = function (drawFn) {
+    const c = canvas(512, 820);
+    const ctx = c.getContext('2d');
+    const t = texture(c);
+    const api = {
+      texture: t,
+      state: null,
+      data: null,
+      draw: function (state, data, time) {
+        api.state = state;
+        if (data) api.data = data;
+        ctx.clearRect(0, 0, 512, 820);
+        drawFn(ctx, 512, 820, state, api.data, time || 0);
+        t.needsUpdate = true;
+      },
+    };
+    api.draw('idle');
+    return api;
+  };
+})();

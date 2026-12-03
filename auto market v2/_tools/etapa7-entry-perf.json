@@ -1,0 +1,46 @@
+﻿{
+    "before":  {
+                   "1366x768":  {
+                                    "fps":  59.8,
+                                    "frameMs":  16.72,
+                                    "calls":  548,
+                                    "triangles":  1804512,
+                                    "geometries":  602,
+                                    "textures":  67,
+                                    "heapMB":  19.6,
+                                    "viewport":  "1366x768"
+                                },
+                   "1920x1080":  {
+                                     "fps":  59.8,
+                                     "frameMs":  16.71,
+                                     "calls":  548,
+                                     "triangles":  1804512,
+                                     "geometries":  602,
+                                     "textures":  67,
+                                     "heapMB":  19.6,
+                                     "viewport":  "1920x1080"
+                                 }
+               },
+    "after":  {
+                  "1366x768":  {
+                                   "fps":  59.8,
+                                   "frameMs":  16.73,
+                                   "calls":  564,
+                                   "triangles":  1805700,
+                                   "geometries":  608,
+                                   "textures":  68,
+                                   "heapMB":  19.6,
+                                   "viewport":  "1366x768"
+                               },
+                  "1920x1080":  {
+                                    "fps":  58.7,
+                                    "frameMs":  17.03,
+                                    "calls":  564,
+                                    "triangles":  1805700,
+                                    "geometries":  608,
+                                    "textures":  68,
+                                    "heapMB":  19.6,
+                                    "viewport":  "1920x1080"
+                                }
+              }
+}

@@ -1,0 +1,35 @@
+﻿{
+    "bridge":  true,
+    "objects":  1113,
+    "meshes":  1074,
+    "nonFiniteObj":  0,
+    "nonFiniteInst":  0,
+    "badGeo":  0,
+    "badGeoList":  [
+
+                   ],
+    "badMat":  0,
+    "badMatList":  [
+
+                   ],
+    "zeroOpacity":  [
+
+                    ],
+    "belowFloor":  [
+                       {
+                           "y":  -0.05,
+                           "g":  "PlaneGeometry",
+                           "p":  [
+                                     0,
+                                     -0.05,
+                                     12
+                                 ]
+                       }
+                   ],
+    "messages":  [
+
+                 ],
+    "errors":  [
+
+               ]
+}

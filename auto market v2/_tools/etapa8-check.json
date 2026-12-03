@@ -1,0 +1,16 @@
+﻿{
+    "bridge":  true,
+    "meshes":  1074,
+    "instMesh":  215,
+    "instCount":  13476,
+    "bad":  0,
+    "calls":  671,
+    "tris":  1896748,
+    "geo":  687,
+    "tex":  90,
+    "colliders":  76,
+    "anchors":  2832,
+    "errors":  [
+
+               ]
+}

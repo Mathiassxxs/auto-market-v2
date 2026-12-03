@@ -1,0 +1,248 @@
+﻿{
+    "expected":  18,
+    "anchorCount":  2836,
+    "uniqueIds":  18,
+    "okCount":  18,
+    "missingIds":  [
+
+                   ],
+    "items":  [
+                  {
+                      "id":  "leite",
+                      "ok":  true,
+                      "got":  "leite",
+                      "anchors":  240,
+                      "used":  {
+                                   "x":  -8.09,
+                                   "z":  -7.13,
+                                   "ax":  -6.89,
+                                   "ay":  0.56,
+                                   "az":  -7.13
+                               }
+                  },
+                  {
+                      "id":  "refrigerante",
+                      "ok":  true,
+                      "got":  "refrigerante",
+                      "anchors":  180,
+                      "used":  {
+                                   "x":  -8.09,
+                                   "z":  -6.6,
+                                   "ax":  -6.89,
+                                   "ay":  0.59,
+                                   "az":  -6.6
+                               }
+                  },
+                  {
+                      "id":  "agua",
+                      "ok":  true,
+                      "got":  "agua",
+                      "anchors":  240,
+                      "used":  {
+                                   "x":  -8.09,
+                                   "z":  -6.03,
+                                   "ax":  -6.89,
+                                   "ay":  0.56,
+                                   "az":  -6.03
+                               }
+                  },
+                  {
+                      "id":  "suco",
+                      "ok":  true,
+                      "got":  "suco",
+                      "anchors":  216,
+                      "used":  {
+                                   "x":  -8.09,
+                                   "z":  -5.52,
+                                   "ax":  -6.89,
+                                   "ay":  0.56,
+                                   "az":  -5.52
+                               }
+                  },
+                  {
+                      "id":  "arroz",
+                      "ok":  true,
+                      "got":  "arroz",
+                      "anchors":  88,
+                      "used":  {
+                                   "x":  -4.09,
+                                   "z":  -2.99,
+                                   "ax":  -2.9,
+                                   "ay":  0.57,
+                                   "az":  -2.99
+                               }
+                  },
+                  {
+                      "id":  "feijao",
+                      "ok":  true,
+                      "got":  "feijao",
+                      "anchors":  84,
+                      "used":  {
+                                   "x":  -4.09,
+                                   "z":  -2.37,
+                                   "ax":  -2.9,
+                                   "ay":  0.55,
+                                   "az":  -2.37
+                               }
+                  },
+                  {
+                      "id":  "cafe",
+                      "ok":  true,
+                      "got":  "cafe",
+                      "anchors":  128,
+                      "used":  {
+                                   "x":  -4.09,
+                                   "z":  -1.84,
+                                   "ax":  -2.9,
+                                   "ay":  0.54,
+                                   "az":  -1.84
+                               }
+                  },
+                  {
+                      "id":  "oleo",
+                      "ok":  true,
+                      "got":  "oleo",
+                      "anchors":  156,
+                      "used":  {
+                                   "x":  -4.09,
+                                   "z":  -7.12,
+                                   "ax":  -2.9,
+                                   "ay":  0.57,
+                                   "az":  -7.12
+                               }
+                  },
+                  {
+                      "id":  "macarrao",
+                      "ok":  true,
+                      "got":  "macarrao",
+                      "anchors":  96,
+                      "used":  {
+                                   "x":  -4.09,
+                                   "z":  -6.55,
+                                   "ax":  -2.9,
+                                   "ay":  0.56,
+                                   "az":  -6.55
+                               }
+                  },
+                  {
+                      "id":  "chocolate",
+                      "ok":  true,
+                      "got":  "chocolate",
+                      "anchors":  128,
+                      "used":  {
+                                   "x":  -4.09,
+                                   "z":  -5.96,
+                                   "ax":  -2.9,
+                                   "ay":  0.52,
+                                   "az":  -5.96
+                               }
+                  },
+                  {
+                      "id":  "iogurte",
+                      "ok":  true,
+                      "got":  "iogurte",
+                      "anchors":  168,
+                      "used":  {
+                                   "x":  -4.09,
+                                   "z":  -5.32,
+                                   "ax":  -2.9,
+                                   "ay":  0.48,
+                                   "az":  -5.32
+                               }
+                  },
+                  {
+                      "id":  "pao",
+                      "ok":  true,
+                      "got":  "pao",
+                      "anchors":  84,
+                      "used":  {
+                                   "x":  -4.09,
+                                   "z":  -4.73,
+                                   "ax":  -2.9,
+                                   "ay":  0.55,
+                                   "az":  -4.73
+                               }
+                  },
+                  {
+                      "id":  "biscoito",
+                      "ok":  true,
+                      "got":  "biscoito",
+                      "anchors":  128,
+                      "used":  {
+                                   "x":  -4.09,
+                                   "z":  -4.18,
+                                   "ax":  -2.9,
+                                   "ay":  0.54,
+                                   "az":  -4.18
+                               }
+                  },
+                  {
+                      "id":  "atum",
+                      "ok":  true,
+                      "got":  "atum",
+                      "anchors":  192,
+                      "used":  {
+                                   "x":  -4.09,
+                                   "z":  -3.61,
+                                   "ax":  -2.9,
+                                   "ay":  0.46,
+                                   "az":  -3.61
+                               }
+                  },
+                  {
+                      "id":  "sabao",
+                      "ok":  true,
+                      "got":  "sabao",
+                      "anchors":  104,
+                      "used":  {
+                                   "x":  3.91,
+                                   "z":  -5.3,
+                                   "ax":  5.11,
+                                   "ay":  0.57,
+                                   "az":  -5.3
+                               }
+                  },
+                  {
+                      "id":  "detergente",
+                      "ok":  true,
+                      "got":  "detergente",
+                      "anchors":  216,
+                      "used":  {
+                                   "x":  3.91,
+                                   "z":  -7.13,
+                                   "ax":  5.11,
+                                   "ay":  0.55,
+                                   "az":  -7.13
+                               }
+                  },
+                  {
+                      "id":  "sabonete",
+                      "ok":  true,
+                      "got":  "sabonete",
+                      "anchors":  208,
+                      "used":  {
+                                   "x":  3.91,
+                                   "z":  -6.61,
+                                   "ax":  5.11,
+                                   "ay":  0.51,
+                                   "az":  -6.61
+                               }
+                  },
+                  {
+                      "id":  "amaciante",
+                      "ok":  true,
+                      "got":  "amaciante",
+                      "anchors":  180,
+                      "used":  {
+                                   "x":  3.91,
+                                   "z":  -5.94,
+                                   "ax":  5.11,
+                                   "ay":  0.58,
+                                   "az":  -5.94
+                               }
+                  }
+              ],
+    "errors":  [
+
+               ]
+}

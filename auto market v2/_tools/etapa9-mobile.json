@@ -1,0 +1,301 @@
+﻿{
+    "passed":  56,
+    "total":  56,
+    "viewport":  {
+                     "w":  844,
+                     "h":  390,
+                     "dpr":  3
+                 },
+    "quality":  {
+                    "preset":  "auto",
+                    "level":  "medium",
+                    "resScale":  1,
+                    "fps":  60,
+                    "pixelRatio":  1.5,
+                    "shadows":  true,
+                    "sensitivity":  0.0042
+                },
+    "errors":  0,
+    "results":  [
+                    {
+                        "name":  "Inicializacao: viewport 844x390 emulado",
+                        "pass":  true,
+                        "detail":  "inner=844x390 dpr=3"
+                    },
+                    {
+                        "name":  "Inicializacao: modo mobile ativo",
+                        "pass":  true,
+                        "detail":  ""
+                    },
+                    {
+                        "name":  "Inicializacao: bridge de QA exposta",
+                        "pass":  true,
+                        "detail":  ""
+                    },
+                    {
+                        "name":  "Inicializacao: sem erros JS",
+                        "pass":  true,
+                        "detail":  "erros=0"
+                    },
+                    {
+                        "name":  "Intro: botao iniciar dentro da tela",
+                        "pass":  true,
+                        "detail":  "bottom=283.9"
+                    },
+                    {
+                        "name":  "Start: experiencia iniciada por toque",
+                        "pass":  true,
+                        "detail":  ""
+                    },
+                    {
+                        "name":  "Start: HUD de toque visivel",
+                        "pass":  true,
+                        "detail":  ""
+                    },
+                    {
+                        "name":  "Start: modo jogando ativo",
+                        "pass":  true,
+                        "detail":  ""
+                    },
+                    {
+                        "name":  "Layout: joystick no quadrante inferior esquerdo",
+                        "pass":  true,
+                        "detail":  "left=16 bottom=374"
+                    },
+                    {
+                        "name":  "Layout: acao e sacola dentro da tela",
+                        "pass":  true,
+                        "detail":  ""
+                    },
+                    {
+                        "name":  "Produtos: 18/18 selecionaveis no mobile",
+                        "pass":  true,
+                        "detail":  "ok=18/18 missing="
+                    },
+                    {
+                        "name":  "Joystick: deslocamento para frente",
+                        "pass":  true,
+                        "detail":  "dz=-3.74 dist=3.74"
+                    },
+                    {
+                        "name":  "Joystick: velocidade gradual (meia inclinacao)",
+                        "pass":  true,
+                        "detail":  "half=1.81 full=3.74"
+                    },
+                    {
+                        "name":  "Camera: arraste horizontal altera yaw",
+                        "pass":  true,
+                        "detail":  "yaw=-0.59"
+                    },
+                    {
+                        "name":  "Camera: arraste vertical altera pitch",
+                        "pass":  true,
+                        "detail":  "pitch=0.17"
+                    },
+                    {
+                        "name":  "Camera: limite vertical respeitado",
+                        "pass":  true,
+                        "detail":  "pitch=-1.3"
+                    },
+                    {
+                        "name":  "Sacola: expande ao toque",
+                        "pass":  true,
+                        "detail":  ""
+                    },
+                    {
+                        "name":  "Sacola: painel visivel na tela",
+                        "pass":  true,
+                        "detail":  "top=228"
+                    },
+                    {
+                        "name":  "Sacola: aberta bloqueia giro de camera",
+                        "pass":  true,
+                        "detail":  "delta=0"
+                    },
+                    {
+                        "name":  "Sacola: recolhe sem ocupar a tela",
+                        "pass":  true,
+                        "detail":  ""
+                    },
+                    {
+                        "name":  "Pausa: abre pelo botao",
+                        "pass":  true,
+                        "detail":  ""
+                    },
+                    {
+                        "name":  "Pausa: painel completo na paisagem",
+                        "pass":  true,
+                        "detail":  "topo=True conteudo=346 visivel=346"
+                    },
+                    {
+                        "name":  "Qualidade: preset baixa desativa sombras",
+                        "pass":  true,
+                        "detail":  "level=low shadows=False pr=0.72"
+                    },
+                    {
+                        "name":  "Qualidade: preset alta reativa sombras",
+                        "pass":  true,
+                        "detail":  "level=high pr=2"
+                    },
+                    {
+                        "name":  "Qualidade: modo automatico selecionavel",
+                        "pass":  true,
+                        "detail":  "preset=auto"
+                    },
+                    {
+                        "name":  "Sensibilidade: controle ajusta camera",
+                        "pass":  true,
+                        "detail":  "sens=0.0067"
+                    },
+                    {
+                        "name":  "Pausa: retoma os controles",
+                        "pass":  true,
+                        "detail":  ""
+                    },
+                    {
+                        "name":  "Pausa: botao Como funciona abre o painel",
+                        "pass":  true,
+                        "detail":  ""
+                    },
+                    {
+                        "name":  "Pausa: fechar o painel retoma o jogo",
+                        "pass":  true,
+                        "detail":  ""
+                    },
+                    {
+                        "name":  "Entrada: vao bloqueado antes da identificacao",
+                        "pass":  true,
+                        "detail":  "z=9.46"
+                    },
+                    {
+                        "name":  "Entrada: botao contextual aparece no leitor",
+                        "pass":  true,
+                        "detail":  "label=Identificar"
+                    },
+                    {
+                        "name":  "Entrada: rotulo do botao sem corte",
+                        "pass":  true,
+                        "detail":  "texto=59.7 botao=84"
+                    },
+                    {
+                        "name":  "Entrada: identificacao libera o acesso",
+                        "pass":  true,
+                        "detail":  ""
+                    },
+                    {
+                        "name":  "Saida: catraca bloqueada sem pagamento",
+                        "pass":  true,
+                        "detail":  "z=7.71"
+                    },
+                    {
+                        "name":  "Produto: alvo acessivel encontrado",
+                        "pass":  true,
+                        "detail":  ""
+                    },
+                    {
+                        "name":  "Produto: botao Pegar com nome e preco",
+                        "pass":  true,
+                        "detail":  "sub=Adicionar Leite integral 1 L · R$ 5,49"
+                    },
+                    {
+                        "name":  "Produto: 3 unidades via botao",
+                        "pass":  true,
+                        "detail":  "qty=3"
+                    },
+                    {
+                        "name":  "Produto: sacola sincroniza quantidade e total",
+                        "pass":  true,
+                        "detail":  "count=3 itens total=R$ 16,47 esperado=R$ 16,47"
+                    },
+                    {
+                        "name":  "Sacola: botao de remover visivel",
+                        "pass":  true,
+                        "detail":  "w=44 h=44"
+                    },
+                    {
+                        "name":  "Sacola: remover 1 unidade atualiza quantidade",
+                        "pass":  true,
+                        "detail":  "qty=2"
+                    },
+                    {
+                        "name":  "Sacola: total recalculado apos remocao",
+                        "pass":  true,
+                        "detail":  "count=2 itens total=R$ 10,98 esperado=R$ 10,98"
+                    },
+                    {
+                        "name":  "Sacola: readicionar volta a 3 unidades",
+                        "pass":  true,
+                        "detail":  "qty=3"
+                    },
+                    {
+                        "name":  "Toques simultaneos: mover e olhar ao mesmo tempo",
+                        "pass":  true,
+                        "detail":  "dz=-3.01 dyaw=0.50"
+                    },
+                    {
+                        "name":  "Portrait: viewport redimensionado",
+                        "pass":  true,
+                        "detail":  "inner=390x844"
+                    },
+                    {
+                        "name":  "Portrait: orientacao visual apresentada",
+                        "pass":  true,
+                        "detail":  ""
+                    },
+                    {
+                        "name":  "Portrait: controles dentro da tela e safe areas",
+                        "pass":  true,
+                        "detail":  ""
+                    },
+                    {
+                        "name":  "Portrait: aviso pode ser dispensado",
+                        "pass":  true,
+                        "detail":  ""
+                    },
+                    {
+                        "name":  "Landscape: camera acompanha o redimensionamento",
+                        "pass":  true,
+                        "detail":  "aspect=2.164"
+                    },
+                    {
+                        "name":  "Saida: botao Pagar no portal",
+                        "pass":  true,
+                        "detail":  "label=Pagar"
+                    },
+                    {
+                        "name":  "Pagamento: aprovado e catraca liberada",
+                        "pass":  true,
+                        "detail":  "fase=paid"
+                    },
+                    {
+                        "name":  "Saida: travessia conclui a compra",
+                        "pass":  true,
+                        "detail":  "z=9.46"
+                    },
+                    {
+                        "name":  "Recibo: exibido apos a saida",
+                        "pass":  true,
+                        "detail":  ""
+                    },
+                    {
+                        "name":  "Recibo: conteudo acessivel em tela pequena",
+                        "pass":  true,
+                        "detail":  "h=364 content=364 scrollable=False"
+                    },
+                    {
+                        "name":  "Viewport: sem scroll acidental",
+                        "pass":  true,
+                        "detail":  "y=0"
+                    },
+                    {
+                        "name":  "Erros: nenhuma excecao JS durante o fluxo",
+                        "pass":  true,
+                        "detail":  "erros=0"
+                    },
+                    {
+                        "name":  "Erros: nenhum aviso de boot",
+                        "pass":  true,
+                        "detail":  ""
+                    }
+                ]
+}

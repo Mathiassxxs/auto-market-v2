@@ -1,0 +1,22 @@
+﻿{
+    "1366x768":  {
+                     "fps":  59.8,
+                     "frameMs":  16.72,
+                     "calls":  564,
+                     "triangles":  1805700,
+                     "geometries":  608,
+                     "textures":  68,
+                     "heapMB":  17.4,
+                     "viewport":  "1366x768"
+                 },
+    "1920x1080":  {
+                      "fps":  59.8,
+                      "frameMs":  16.72,
+                      "calls":  564,
+                      "triangles":  1805700,
+                      "geometries":  608,
+                      "textures":  68,
+                      "heapMB":  17.4,
+                      "viewport":  "1920x1080"
+                  }
+}

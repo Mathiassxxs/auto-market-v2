@@ -1,0 +1,128 @@
+(function () {
+  const AM = (window.AM = window.AM || {});
+
+  function money(value) {
+    return Number(value).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  }
+
+  AM.UI = function () {
+    const $ = (id) => document.getElementById(id);
+
+    const hud = $('hud');
+    const intro = $('intro');
+    const pause = $('pause');
+    const info = $('info');
+    const receipt = $('receipt');
+    const objective = $('objective');
+    const objStep = $('obj-step');
+    const objTitle = $('obj-title');
+    const objText = $('obj-text');
+    const objDots = $('obj-dots');
+    const prompt = $('prompt');
+    const promptText = $('prompt-text');
+    const toast = $('toast');
+    const cart = $('cart');
+    const cartItems = $('cart-items');
+    const cartCount = $('cart-count');
+    const cartTotal = $('cart-total');
+
+    let toastTimer = null;
+    let lastPrompt = null;
+    let dotsBuilt = 0;
+
+    const api = {
+      showHud() {
+        hud.classList.remove('hidden');
+        objective.classList.remove('hidden');
+      },
+      hideIntro() {
+        intro.classList.add('hidden');
+      },
+      setObjective(step, total, title, text) {
+        objective.classList.remove('hidden');
+        objStep.textContent = 'Etapa ' + step + ' de ' + total;
+        objTitle.textContent = title;
+        objText.textContent = text;
+        if (dotsBuilt !== total) {
+          objDots.innerHTML = '';
+          for (let i = 0; i < total; i++) objDots.appendChild(document.createElement('i'));
+          dotsBuilt = total;
+        }
+        const dots = objDots.children;
+        for (let i = 0; i < dots.length; i++) dots[i].classList.toggle('on', i < step);
+      },
+      showPrompt(text) {
+        if (text === lastPrompt) return;
+        lastPrompt = text;
+        if (text) {
+          promptText.textContent = text;
+          prompt.classList.remove('hidden');
+        } else {
+          prompt.classList.add('hidden');
+        }
+      },
+      toast(message, duration) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), duration || 2600);
+      },
+      cart(items, total, visible) {
+        cartItems.innerHTML = '';
+        items.forEach((item) => {
+          const li = document.createElement('li');
+          const name = document.createElement('span');
+          name.textContent = item.name;
+          const price = document.createElement('span');
+          price.textContent = money(item.price);
+          li.appendChild(name);
+          li.appendChild(price);
+          cartItems.appendChild(li);
+        });
+        cartCount.textContent = items.length + (items.length === 1 ? ' item' : ' itens');
+        cartTotal.textContent = money(total);
+        if (visible !== undefined) cart.classList.toggle('hidden', !visible);
+      },
+      showPause(visible) {
+        pause.classList.toggle('hidden', !visible);
+      },
+      showInfo(visible) {
+        info.classList.toggle('hidden', !visible);
+      },
+      showReceipt(data) {
+        const list = $('receipt-items');
+        list.innerHTML = '';
+        data.items.forEach((item) => {
+          const li = document.createElement('li');
+          const name = document.createElement('span');
+          name.textContent = item.name;
+          const price = document.createElement('span');
+          price.textContent = money(item.price);
+          li.appendChild(name);
+          li.appendChild(price);
+          list.appendChild(li);
+        });
+        $('receipt-total').textContent = money(data.total);
+
+        const minutes = Math.floor(data.seconds / 60);
+        const seconds = data.seconds % 60;
+        const timeText = minutes > 0 ? minutes + ' min ' + seconds + ' s' : seconds + ' s';
+        $('receipt-time').textContent = 'Tempo no mercado: ' + timeText;
+
+        receipt.classList.remove('hidden');
+        api.showPrompt(null);
+      },
+      hideReceipt() {
+        receipt.classList.add('hidden');
+      },
+      hideHud() {
+        hud.classList.add('hidden');
+      },
+      setPlaying(isPlaying) {
+        document.body.classList.toggle('playing', isPlaying);
+      },
+    };
+
+    return api;
+  };
+})();

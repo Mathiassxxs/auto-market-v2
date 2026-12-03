@@ -1,0 +1,340 @@
+﻿{
+    "probes":  33,
+    "probeFail":  0,
+    "walks":  7,
+    "walkFail":  0,
+    "detailProbes":  [
+                         {
+                             "name":  "canto NO da via",
+                             "x":  -36.4,
+                             "z":  15,
+                             "expect":  true,
+                             "got":  true,
+                             "ok":  true
+                         },
+                         {
+                             "name":  "canto NE da via",
+                             "x":  36.4,
+                             "z":  15,
+                             "expect":  true,
+                             "got":  true,
+                             "ok":  true
+                         },
+                         {
+                             "name":  "calÃ§ada oeste extrema",
+                             "x":  -36,
+                             "z":  10.5,
+                             "expect":  true,
+                             "got":  true,
+                             "ok":  true
+                         },
+                         {
+                             "name":  "calÃ§ada leste extrema",
+                             "x":  36,
+                             "z":  10.5,
+                             "expect":  true,
+                             "got":  true,
+                             "ok":  true
+                         },
+                         {
+                             "name":  "batente oeste sem fresta",
+                             "x":  -36.8,
+                             "z":  9.3,
+                             "expect":  false,
+                             "got":  false,
+                             "ok":  true
+                         },
+                         {
+                             "name":  "batente leste sem fresta",
+                             "x":  36.8,
+                             "z":  9.3,
+                             "expect":  false,
+                             "got":  false,
+                             "ok":  true
+                         },
+                         {
+                             "name":  "fachada oeste (dentro)",
+                             "x":  -37.5,
+                             "z":  14,
+                             "expect":  false,
+                             "got":  false,
+                             "ok":  true
+                         },
+                         {
+                             "name":  "fachada leste (dentro)",
+                             "x":  37.5,
+                             "z":  14,
+                             "expect":  false,
+                             "got":  false,
+                             "ok":  true
+                         },
+                         {
+                             "name":  "quadra oposta (dentro)",
+                             "x":  0,
+                             "z":  21.5,
+                             "expect":  false,
+                             "got":  false,
+                             "ok":  true
+                         },
+                         {
+                             "name":  "quadra oposta fundo",
+                             "x":  20,
+                             "z":  24,
+                             "expect":  false,
+                             "got":  false,
+                             "ok":  true
+                         },
+                         {
+                             "name":  "canto NO calÃ§ada oposta",
+                             "x":  -36.4,
+                             "z":  19.5,
+                             "expect":  true,
+                             "got":  true,
+                             "ok":  true
+                         },
+                         {
+                             "name":  "canto NE calÃ§ada oposta",
+                             "x":  36.4,
+                             "z":  19.5,
+                             "expect":  true,
+                             "got":  true,
+                             "ok":  true
+                         },
+                         {
+                             "name":  "cafÃ© (dentro)",
+                             "x":  14.35,
+                             "z":  6.5,
+                             "expect":  false,
+                             "got":  false,
+                             "ok":  true
+                         },
+                         {
+                             "name":  "farmÃ¡cia (dentro)",
+                             "x":  28.65,
+                             "z":  6,
+                             "expect":  false,
+                             "got":  false,
+                             "ok":  true
+                         },
+                         {
+                             "name":  "papelaria (dentro)",
+                             "x":  34.4,
+                             "z":  6.5,
+                             "expect":  false,
+                             "got":  false,
+                             "ok":  true
+                         },
+                         {
+                             "name":  "padaria (dentro)",
+                             "x":  -14.4,
+                             "z":  6.5,
+                             "expect":  false,
+                             "got":  false,
+                             "ok":  true
+                         },
+                         {
+                             "name":  "pet shop (dentro)",
+                             "x":  -22.3,
+                             "z":  6,
+                             "expect":  false,
+                             "got":  false,
+                             "ok":  true
+                         },
+                         {
+                             "name":  "mercearia (dentro)",
+                             "x":  -32,
+                             "z":  6,
+                             "expect":  false,
+                             "got":  false,
+                             "ok":  true
+                         },
+                         {
+                             "name":  "restaurante (dentro)",
+                             "x":  -22,
+                             "z":  22,
+                             "expect":  false,
+                             "got":  false,
+                             "ok":  true
+                         },
+                         {
+                             "name":  "academia (dentro)",
+                             "x":  -32,
+                             "z":  23,
+                             "expect":  false,
+                             "got":  false,
+                             "ok":  true
+                         },
+                         {
+                             "name":  "floricultura (dentro)",
+                             "x":  19.25,
+                             "z":  23,
+                             "expect":  false,
+                             "got":  false,
+                             "ok":  true
+                         },
+                         {
+                             "name":  "Ã³tica (dentro)",
+                             "x":  31,
+                             "z":  22.6,
+                             "expect":  false,
+                             "got":  false,
+                             "ok":  true
+                         },
+                         {
+                             "name":  "cerca viva do estacionamento",
+                             "x":  21.5,
+                             "z":  4.85,
+                             "expect":  false,
+                             "got":  false,
+                             "ok":  true
+                         },
+                         {
+                             "name":  "carro no estacionamento",
+                             "x":  21.65,
+                             "z":  7,
+                             "expect":  false,
+                             "got":  false,
+                             "ok":  true
+                         },
+                         {
+                             "name":  "entrada do estacionamento",
+                             "x":  21.5,
+                             "z":  10.3,
+                             "expect":  true,
+                             "got":  true,
+                             "ok":  true
+                         },
+                         {
+                             "name":  "carro na via",
+                             "x":  -9,
+                             "z":  17.35,
+                             "expect":  false,
+                             "got":  false,
+                             "ok":  true
+                         },
+                         {
+                             "name":  "Ã¡rvore na calÃ§ada",
+                             "x":  -22,
+                             "z":  11.5,
+                             "expect":  false,
+                             "got":  false,
+                             "ok":  true
+                         },
+                         {
+                             "name":  "poste na calÃ§ada",
+                             "x":  -17.5,
+                             "z":  11.5,
+                             "expect":  false,
+                             "got":  false,
+                             "ok":  true
+                         },
+                         {
+                             "name":  "via livre oeste",
+                             "x":  -20,
+                             "z":  15,
+                             "expect":  true,
+                             "got":  true,
+                             "ok":  true
+                         },
+                         {
+                             "name":  "via livre leste",
+                             "x":  25,
+                             "z":  15,
+                             "expect":  true,
+                             "got":  true,
+                             "ok":  true
+                         },
+                         {
+                             "name":  "calÃ§ada junto Ã  vitrine",
+                             "x":  14.35,
+                             "z":  10.2,
+                             "expect":  true,
+                             "got":  true,
+                             "ok":  true
+                         },
+                         {
+                             "name":  "calÃ§ada oposta",
+                             "x":  7,
+                             "z":  19.3,
+                             "expect":  true,
+                             "got":  true,
+                             "ok":  true
+                         },
+                         {
+                             "name":  "fresta cafÃ©/farmÃ¡cia vedada",
+                             "x":  21.5,
+                             "z":  9,
+                             "expect":  false,
+                             "got":  false,
+                             "ok":  true
+                         }
+                     ],
+    "detailWalks":  [
+                        {
+                            "name":  "parede oeste da via",
+                            "res":  {
+                                        "x":  -36.61,
+                                        "z":  15
+                                    },
+                            "ok":  true,
+                            "note":  "esperado parar ~-36.6"
+                        },
+                        {
+                            "name":  "parede leste da via",
+                            "res":  {
+                                        "x":  36.61,
+                                        "z":  15
+                                    },
+                            "ok":  true,
+                            "note":  "esperado parar ~36.6"
+                        },
+                        {
+                            "name":  "fachada da quadra oposta",
+                            "res":  {
+                                        "x":  2.5,
+                                        "z":  19.68
+                                    },
+                            "ok":  true,
+                            "note":  "esperado parar ~19.68"
+                        },
+                        {
+                            "name":  "vitrine do cafÃ©",
+                            "res":  {
+                                        "x":  15.5,
+                                        "z":  9.52
+                                    },
+                            "ok":  true,
+                            "note":  "esperado parar ~9.51"
+                        },
+                        {
+                            "name":  "entrada do estacionamento",
+                            "res":  {
+                                        "x":  21.5,
+                                        "z":  9.59
+                                    },
+                            "ok":  true,
+                            "note":  "esperado parar ~9.59 nos carros"
+                        },
+                        {
+                            "name":  "ponta oeste da rua",
+                            "res":  {
+                                        "x":  -36.61,
+                                        "z":  15
+                                    },
+                            "ok":  true,
+                            "note":  "esperado parar ~-36.61"
+                        },
+                        {
+                            "name":  "travessia completa da via (oeste-\u003eleste)",
+                            "res":  {
+                                        "x":  36.61,
+                                        "z":  15
+                                    },
+                            "ok":  true,
+                            "note":  "esperado alcanÃ§ar o limite leste"
+                        }
+                    ],
+    "errors":  [
+
+               ]
+}

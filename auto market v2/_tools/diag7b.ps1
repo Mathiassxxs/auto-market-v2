@@ -1,0 +1,21 @@
+$ErrorActionPreference = 'Stop'
+$BASE = 'http://127.0.0.1:9333'
+$ROOT = 'C:/Users/Mathiasxxs/Documents/Qoder/2026-12-02/04f36b0f'
+$script:ws = $null; $script:msgId = 0
+function Receive-Message { $ms = New-Object IO.MemoryStream; $buf = New-Object byte[] 1048576; do { $seg = [ArraySegment[byte]]::new($buf); $res = $script:ws.ReceiveAsync($seg, [Threading.CancellationToken]::None).Result; $ms.Write($buf, 0, $res.Count) } while (-not $res.EndOfMessage); return ([Text.Encoding]::UTF8.GetString($ms.ToArray()) | ConvertFrom-Json) }
+function Send-Cdp([string]$method, $params) { $script:msgId++; $mid = $script:msgId; $json = @{ id = $mid; method = $method; params = $params } | ConvertTo-Json -Depth 14 -Compress; $bytes = [Text.Encoding]::UTF8.GetBytes($json); $script:ws.SendAsync([ArraySegment[byte]]::new($bytes), [Net.WebSockets.WebSocketMessageType]::Text, $true, [Threading.CancellationToken]::None).Wait(); while ($true) { $msg = Receive-Message; if ($msg.id -eq $mid) { if ($msg.error) { throw ($msg.error | ConvertTo-Json -Depth 8 -Compress) }; return $msg.result } } }
+function Eval([string]$expr) { $r = Send-Cdp 'Runtime.evaluate' @{ expression = $expr; awaitPromise = $true; returnByValue = $true }; if ($r.exceptionDetails) { return @{ exception = $r.exceptionDetails.exception.description } }; return $r.result.value }
+
+$p = Invoke-RestMethod -Method Put -Uri ($BASE + '/json/new?about:blank')
+$script:ws = New-Object Net.WebSockets.ClientWebSocket
+$script:ws.ConnectAsync([Uri]$p.webSocketDebuggerUrl, [Threading.CancellationToken]::None).Wait()
+Send-Cdp 'Page.enable' @{} | Out-Null
+Send-Cdp 'Runtime.enable' @{} | Out-Null
+Send-Cdp 'Page.addScriptToEvaluateOnNewDocument' @{ source = '(() => { window.__err = []; window.addEventListener("error", (e) => window.__err.push({ msg: String(e.message), stack: e.error && String(e.error.stack), where: String(e.filename) + ":" + e.lineno + ":" + e.colno })); window.addEventListener("unhandledrejection", (e) => window.__err.push({ rej: String(e.reason && (e.reason.stack || e.reason)) })); })();' } | Out-Null
+Send-Cdp 'Page.navigate' @{ url = ('file:///' + $ROOT + '/index.html?qa=1&v=' + (Get-Date).Ticks) } | Out-Null
+Start-Sleep -Seconds 4
+$cat = '[{id:"leite",name:"Leite",price:5.49,category:"bebidas",kind:"bottle",color:0xd7e3ea},{id:"refrigerante",name:"Refri",price:9.9,category:"bebidas",kind:"bottle",color:0xb83a3a},{id:"agua",name:"Agua",price:3.49,category:"bebidas",kind:"bottle",color:0x7fb9d8},{id:"suco",name:"Suco",price:6.99,category:"bebidas",kind:"box",color:0xe0952f},{id:"arroz",name:"Arroz",price:24.9,category:"mercearia",kind:"box",color:0xede9e1},{id:"feijao",name:"Feijao",price:8.9,category:"mercearia",kind:"box",color:0xb83a3a},{id:"cafe",name:"Cafe",price:18.5,category:"mercearia",kind:"box",color:0x7a4a30},{id:"oleo",name:"Oleo",price:7.29,category:"mercearia",kind:"bottle",color:0xe8c93e},{id:"macarrao",name:"Macarrao",price:4.19,category:"mercearia",kind:"box",color:0xf0e3a8},{id:"chocolate",name:"Choc",price:7.5,category:"mercearia",kind:"box",color:0x7a4a30},{id:"iogurte",name:"Iogurte",price:3.99,category:"mercearia",kind:"box",color:0xe6eef0},{id:"pao",name:"Pao",price:8.49,category:"mercearia",kind:"box",color:0xd9b98a},{id:"biscoito",name:"Biscoito",price:3.49,category:"mercearia",kind:"box",color:0xd65a9c},{id:"atum",name:"Atum",price:5.99,category:"mercearia",kind:"box",color:0x2f8fd4},{id:"sabao",name:"Sabao",price:22.9,category:"limpeza",kind:"box",color:0x4fae4b},{id:"detergente",name:"Detergente",price:3.29,category:"limpeza",kind:"bottle",color:0x1fa88a},{id:"sabonete",name:"Sabonete",price:2.19,category:"limpeza",kind:"box",color:0xd65a9c},{id:"amaciante",name:"Amaciante",price:12.9,category:"limpeza",kind:"bottle",color:0x6a54d6}]'
+$info = Eval ('({ err: window.__err, boot: (document.getElementById("boot-error")||{}).textContent || null, qa: typeof window.__qa, build: (() => { try { window.AM.buildWorld(new THREE.Scene(), ' + $cat + '); return "ok"; } catch (e) { return String(e && (e.stack || e.message || e)); } })() })')
+Write-Output ($info | ConvertTo-Json -Depth 8)
+try { $script:ws.CloseAsync([Net.WebSockets.WebSocketCloseStatus]::NormalClosure, 'done', [Threading.CancellationToken]::None).Wait() } catch {}
+Invoke-RestMethod ($BASE + '/json/close/' + $p.id) | Out-Null

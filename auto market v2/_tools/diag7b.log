@@ -1,0 +1,12 @@
+{
+    "err":  [
+                {
+                    "msg":  "Script error.",
+                    "stack":  null,
+                    "where":  ":0:0"
+                }
+            ],
+    "boot":  null,
+    "qa":  "undefined",
+    "build":  "ok"
+}

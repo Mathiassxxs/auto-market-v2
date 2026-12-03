@@ -1,0 +1,24 @@
+﻿{
+    "spots":  {
+                  "ilha":  {
+                               "hits":  0,
+                               "list":  [
+
+                                        ]
+                           },
+                  "cavalete":  {
+                                   "hits":  0,
+                                   "list":  [
+
+                                            ]
+                               }
+              },
+    "bakery":  {
+                   "found":  true,
+                   "minZ":  -12.89,
+                   "minY":  0.01,
+                   "maxY":  3.26
+               },
+    "wallFaceZ":  -12.89,
+    "crossesWall":  false
+}

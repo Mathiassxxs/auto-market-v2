@@ -1,0 +1,206 @@
+﻿{
+    "passed":  40,
+    "total":  40,
+    "results":  [
+                    {
+                        "name":  "Entrada: porta fechada bloqueia o vão central",
+                        "pass":  true,
+                        "detail":  "z=9.46"
+                    },
+                    {
+                        "name":  "Entrada: lateral esquerda do vão bloqueada",
+                        "pass":  true,
+                        "detail":  "z=9.5"
+                    },
+                    {
+                        "name":  "Entrada: lateral direita do vão bloqueada",
+                        "pass":  true,
+                        "detail":  "z=10.36"
+                    },
+                    {
+                        "name":  "Entrada: batente esquerdo sem fresta",
+                        "pass":  true,
+                        "detail":  ""
+                    },
+                    {
+                        "name":  "Entrada: batente direito sem fresta",
+                        "pass":  true,
+                        "detail":  ""
+                    },
+                    {
+                        "name":  "Entrada: canto diagonal sem fresta",
+                        "pass":  true,
+                        "detail":  ""
+                    },
+                    {
+                        "name":  "Entrada: prompt de identificação ativo",
+                        "pass":  true,
+                        "detail":  "Identificar-se no leitor"
+                    },
+                    {
+                        "name":  "Entrada: identificação libera o vão",
+                        "pass":  true,
+                        "detail":  "fase=shop"
+                    },
+                    {
+                        "name":  "Entrada: jogador atravessa após identificar",
+                        "pass":  true,
+                        "detail":  "z=5.62"
+                    },
+                    {
+                        "name":  "Entrada: portas rearmam ao entrar",
+                        "pass":  true,
+                        "detail":  ""
+                    },
+                    {
+                        "name":  "Entrada: não é possível sair pela porta após entrar",
+                        "pass":  true,
+                        "detail":  "z=8.56"
+                    },
+                    {
+                        "name":  "Saída: pista em x=7.45 bloqueada sem pagamento",
+                        "pass":  true,
+                        "detail":  "z=7.72"
+                    },
+                    {
+                        "name":  "Saída: pista em x=8.85 bloqueada sem pagamento",
+                        "pass":  true,
+                        "detail":  "z=7.71"
+                    },
+                    {
+                        "name":  "Saída: pista em x=10.2 bloqueada sem pagamento",
+                        "pass":  true,
+                        "detail":  "z=7.71"
+                    },
+                    {
+                        "name":  "Saída: posição inicial válida na lateral esquerda",
+                        "pass":  true,
+                        "detail":  ""
+                    },
+                    {
+                        "name":  "Saída: lateral esquerda da catraca bloqueada",
+                        "pass":  true,
+                        "detail":  "z=7.72"
+                    },
+                    {
+                        "name":  "Saída: posição inicial válida na lateral direita",
+                        "pass":  true,
+                        "detail":  ""
+                    },
+                    {
+                        "name":  "Saída: lateral direita da catraca bloqueada",
+                        "pass":  true,
+                        "detail":  "z=7.72"
+                    },
+                    {
+                        "name":  "Saída: fresta divisória/parede vedada à esquerda",
+                        "pass":  true,
+                        "detail":  ""
+                    },
+                    {
+                        "name":  "Saída: fresta divisória/parede vedada à direita",
+                        "pass":  true,
+                        "detail":  ""
+                    },
+                    {
+                        "name":  "Saída: acesso de fora para dentro bloqueado",
+                        "pass":  true,
+                        "detail":  "z=9.38"
+                    },
+                    {
+                        "name":  "Saída: portal avisa que faltam itens",
+                        "pass":  true,
+                        "detail":  "Faltam 3 produtos na sacola"
+                    },
+                    {
+                        "name":  "Saída: pagamento não inicia sem o mínimo",
+                        "pass":  true,
+                        "detail":  "fase=shop"
+                    },
+                    {
+                        "name":  "Saída: pay() recusado com 0 unidades",
+                        "pass":  true,
+                        "detail":  "fase=shop"
+                    },
+                    {
+                        "name":  "Produtos: existe produto acessível para teste",
+                        "pass":  true,
+                        "detail":  ""
+                    },
+                    {
+                        "name":  "Produtos: mira encontra um produto 3D real",
+                        "pass":  true,
+                        "detail":  "Leite integral 1 L (instância 0)"
+                    },
+                    {
+                        "name":  "Produtos: prompt mostra nome e preço",
+                        "pass":  true,
+                        "detail":  "Adicionar Leite integral 1 L · R$ 5,49"
+                    },
+                    {
+                        "name":  "Produtos: mirar no teto não seleciona item",
+                        "pass":  true,
+                        "detail":  ""
+                    },
+                    {
+                        "name":  "Produtos: E adiciona 1 unidade",
+                        "pass":  true,
+                        "detail":  "1"
+                    },
+                    {
+                        "name":  "Produtos: mesma mira acumula quantidade 3",
+                        "pass":  true,
+                        "detail":  "3"
+                    },
+                    {
+                        "name":  "Sacola: total = 3x preço unitário",
+                        "pass":  true,
+                        "detail":  "16.47 vs 16.47"
+                    },
+                    {
+                        "name":  "Sacola: contador mostra 3 itens",
+                        "pass":  true,
+                        "detail":  "3 itens"
+                    },
+                    {
+                        "name":  "Sacola: linha mostra ×3",
+                        "pass":  true,
+                        "detail":  "×3 Leite integral 1 L | R$ 16,47 | −"
+                    },
+                    {
+                        "name":  "Saída: prompt de pagamento com 3 unidades",
+                        "pass":  true,
+                        "detail":  "Confirmar saída e pagar · 3 itens"
+                    },
+                    {
+                        "name":  "Pagamento: inicia automaticamente",
+                        "pass":  true,
+                        "detail":  "fase=paying"
+                    },
+                    {
+                        "name":  "Pagamento: aprovado",
+                        "pass":  true,
+                        "detail":  "fase=paid"
+                    },
+                    {
+                        "name":  "Saída: barreiras liberadas após pagar",
+                        "pass":  true,
+                        "detail":  ""
+                    },
+                    {
+                        "name":  "Saída: travessia liberada conclui a compra",
+                        "pass":  true,
+                        "detail":  "z=14.77 fase=done"
+                    },
+                    {
+                        "name":  "Recibo: exibido após a saída",
+                        "pass":  true,
+                        "detail":  ""
+                    },
+                    {
+                        "name":  "Recibo: quantidade ×3 e total corretos",
+                        "pass":  true,
+                        "detail":  "COMPRA CONCLUÍDA | Você saiu sem passar por um caixa. | Tudo o que você levou foi identificado pelos sensores e cobrado automaticamente no app. | ×3 Leite integral 1 L | R$ 16,47 |"
+                    }
+                ]
+}

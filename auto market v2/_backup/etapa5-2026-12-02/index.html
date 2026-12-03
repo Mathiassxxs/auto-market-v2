@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AUTO MARKET · Experiência 3D · TCC</title>
+  <meta name="theme-color" content="#05080b" />
+  <link rel="icon" href="assets/automarket-mark.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="scene"></div>
+
+  <div id="hud" class="hidden">
+    <header class="brand">
+      <span class="brand-logo"><img id="hud-mark" class="brand-mark" src="assets/automarket-mark.png" alt="" />AUTO<span>MARKET</span></span>
+      <span class="brand-sub">demo interativa · tcc</span>
+    </header>
+
+    <div class="top-actions">
+      <button id="btn-info" class="chip" type="button">Como funciona <kbd>H</kbd></button>
+      <button id="btn-full" class="chip" type="button">Tela cheia <kbd>F</kbd></button>
+    </div>
+
+    <div id="objective" class="objective hidden">
+      <div class="obj-step" id="obj-step">Etapa 1 de 3</div>
+      <div class="obj-title" id="obj-title"></div>
+      <div class="obj-text" id="obj-text"></div>
+      <div class="obj-dots" id="obj-dots"></div>
+    </div>
+
+    <div id="toast" class="toast" role="status"></div>
+
+    <div id="prompt" class="prompt hidden"><kbd>E</kbd><span id="prompt-text"></span></div>
+
+    <div id="cart" class="cart hidden">
+      <div class="cart-head"><span>Sua sacola</span><span id="cart-count">0 itens</span></div>
+      <ul id="cart-items"></ul>
+      <div class="cart-total"><span>Total</span><strong id="cart-total">R$ 0,00</strong></div>
+    </div>
+
+    <div class="crosshair" id="crosshair"></div>
+    <div class="vignette"></div>
+    <div class="hud-hint">WASD mover &nbsp;·&nbsp; E interagir &nbsp;·&nbsp; H como funciona</div>
+  </div>
+
+  <div id="intro" class="overlay">
+    <div class="panel intro-panel">
+      <img id="intro-logo" class="intro-logo" src="assets/automarket-logo.png" alt="AutoMarket · O futuro das compras" />
+      <div class="eyebrow">Experiência imersiva · TCC</div>
+      <h1>Entre, compre e saia.<small>Sem caixas. Sem filas.</small></h1>
+      <p>Uma visita em primeira pessoa a um mercado autônomo, pelo ponto de vista do cliente. Identifique-se na entrada, monte sua sacola pelas gôndolas e atravesse a saída — a cobrança acontece sozinha, no app.</p>
+      <div class="controls">
+        <span><kbd>Mouse</kbd> olhar</span>
+        <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> andar</span>
+        <span><kbd>Shift</kbd> correr</span>
+        <span><kbd>E</kbd> interagir</span>
+        <span><kbd>H</kbd> como funciona</span>
+      </div>
+      <button id="btn-start" class="primary" type="button">Iniciar experiência</button>
+      <div class="hint">Melhor em tela cheia · computador com mouse e teclado</div>
+    </div>
+  </div>
+
+  <div id="pause" class="overlay hidden">
+    <div class="panel panel-narrow">
+      <div class="eyebrow">Pausa</div>
+      <h2>Experiência pausada</h2>
+      <p class="muted">O mouse foi liberado. Clique em continuar para voltar ao mercado.</p>
+      <div class="row">
+        <button id="btn-resume" class="primary" type="button">Continuar</button>
+        <button id="btn-restart" class="ghost" type="button">Reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="info" class="overlay hidden">
+    <div class="panel">
+      <div class="eyebrow">Como funciona</div>
+      <h2>O que existe por trás do mercado autônomo</h2>
+      <ol class="steps">
+        <li><b>Identificação na entrada</b><span>QR code, NFC ou reconhecimento facial vinculam a compra à sua conta e liberam a porta.</span></li>
+        <li><b>Sensores nas gôndolas</b><span>Câmeras e sensores de peso identificam cada produto retirado — sem escanear código de barras.</span></li>
+        <li><b>Sacola virtual</b><span>O app acompanha os itens e o total em tempo real enquanto você caminha pela loja.</span></li>
+        <li><b>Checkout automático</b><span>Na saída, os sensores validam a sacola; a cobrança ocorre no app e a catraca é liberada.</span></li>
+        <li><b>Gestão por dados</b><span>Estoque, fluxo de clientes e preferências alimentam o painel do lojista.</span></li>
+      </ol>
+      <div class="row">
+        <button id="btn-info-close" class="primary" type="button">Voltar ao mercado</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="receipt" class="overlay hidden">
+    <div class="panel panel-narrow receipt-panel">
+      <img id="receipt-logo" class="receipt-logo" src="assets/automarket-logo.png" alt="AutoMarket" />
+      <div class="eyebrow">Compra concluída</div>
+      <h2>Você saiu sem passar por um caixa.</h2>
+      <p class="muted">Tudo o que você levou foi identificado pelos sensores e cobrado automaticamente no app.</p>
+      <ul id="receipt-items" class="receipt-items"></ul>
+      <div class="receipt-total"><span>Total pago no app</span><strong id="receipt-total">R$ 0,00</strong></div>
+      <div class="receipt-meta"><span id="receipt-time"></span><span>AUTO MARKET · checkout automático</span></div>
+      <div class="row">
+        <button id="btn-replay" class="primary" type="button">Vivenciar novamente</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="js/brand.js"></script>
+  <script src="js/brand-ui.js"></script>
+  <script src="js/textures.js"></script>
+  <script src="js/packs.js"></script>
+  <script src="js/produce.js"></script>
+  <script src="js/bakery.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/qa.js"></script>
+</body>
+</html>
